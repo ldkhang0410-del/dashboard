@@ -115,8 +115,13 @@ html {
   background: var(--bg);
 }
 
+/*
+ * Body must stay transparent: the aurora layer has z-index -10, which paints
+ * BEFORE in-flow element backgrounds — an opaque body background would cover
+ * it entirely. The page background lives on <html> (canvas background).
+ */
 body {
-  background: var(--bg);
+  background: transparent;
   color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
